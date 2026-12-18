@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { getGalleryImages } from '../lib/gallery';
+
+const images = getGalleryImages();
+---
+
+<Base title="Gallery" description="사진 갤러리">
+  <main class="mx-auto w-full max-w-5xl px-6 pt-16 pb-28 md:px-10 md:pt-24 md:pb-36">
+    <h1 class="text-sm">Gallery</h1>
+    {
+      images.length === 0 ? (
+        <p class="mt-12">아직 사진이 없습니다. src/assets/gallery 폴더에 이미지를 넣어 주세요.</p>
+      ) : (
+        <ul class="mt-12 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+          {images.map((image) => (
+            <li>
+              <button
+                type="button"
+                class="block w-full cursor-zoom-in text-left"
+                data-lightbox
+                data-src={image.src}
+                data-alt={image.alt}
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  class="h-auto w-full"
+                />
+                <span class="mt-3 block text-sm">{image.alt}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </main>
+  <Lightbox />
+</Base>

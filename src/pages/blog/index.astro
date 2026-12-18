@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="글 목록">
+  <main class="mx-auto w-full max-w-5xl px-6 pt-16 pb-28 md:px-10 md:pt-24 md:pb-36">
+    <h1 class="text-sm">Blog</h1>
+    {
+      posts.length === 0 ? (
+        <p class="mt-12">아직 글이 없습니다. src/content/blog 폴더에 마크다운 파일을 넣어 주세요.</p>
+      ) : (
+        <ul class="mt-12 flex max-w-xl flex-col gap-14">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}`} class="group block">
+                <time datetime={post.data.date.toISOString()} class="text-sm">
+                  {formatDate(post.data.date)}
+                </time>
+                <h2 class="mt-2 text-3xl tracking-tight group-hover:opacity-45">{post.data.title}</h2>
+                <p class="mt-3 leading-relaxed">{post.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </main>
+</Base>

@@ -1,0 +1,62 @@
+<dialog id="lightbox" class="lightbox" aria-label="확대된 사진">
+  <button id="lightbox-close" type="button" class="absolute top-6 right-6 text-sm hover:opacity-45 md:top-8 md:right-10">
+    닫기
+  </button>
+  <figure class="flex max-h-full w-full max-w-5xl flex-col items-center">
+    <img id="lightbox-image" alt="" class="max-h-[78vh] w-auto max-w-full" />
+    <figcaption id="lightbox-caption" class="mt-5 text-sm"></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const dialog = document.querySelector('#lightbox');
+  const image = document.querySelector('#lightbox-image');
+  const caption = document.querySelector('#lightbox-caption');
+  const closeButton = document.querySelector('#lightbox-close');
+
+  if (dialog instanceof HTMLDialogElement && image instanceof HTMLImageElement && caption) {
+    document.querySelectorAll('[data-lightbox]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!(button instanceof HTMLButtonElement)) return;
+        image.src = button.dataset.src ?? '';
+        image.alt = button.dataset.alt ?? '';
+        caption.textContent = button.dataset.alt ?? '';
+        dialog.showModal();
+      });
+    });
+
+    closeButton?.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+    });
+  }
+</script>
+
+<style>
+  .lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 5.5rem 1.5rem 2.5rem;
+    border: 0;
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox::backdrop {
+    background: #ffffff;
+  }
+</style>

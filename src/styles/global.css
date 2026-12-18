@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Pretendard-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Pretendard-SemiBold.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --color-ink: #111111;
+  --color-paper: #ffffff;
+}
+
+html {
+  background: #ffffff;
+  color: #111111;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #111111;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 1px solid #111111;
+  outline-offset: 4px;
+}
+
+.writing {
+  font-size: 1.125rem;
+  line-height: 1.9;
+}
+
+.writing > * + * {
+  margin-top: 1.35em;
+}
+
+.writing h2 {
+  margin-top: 2.4em;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.writing h3 {
+  margin-top: 2em;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.writing a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.writing ul,
+.writing ol {
+  padding-left: 1.15em;
+}
+
+.writing ul {
+  list-style: disc;
+}
+
+.writing ol {
+  list-style: decimal;
+}
+
+.writing li + li {
+  margin-top: 0.4em;
+}
+
+.writing blockquote {
+  font-style: italic;
+}
+
+.writing strong {
+  font-weight: 600;
+}
