@@ -16,12 +16,12 @@ const works = getGalleryImages().slice(0, 4);
 
     <section class="mt-28 md:mt-36" aria-labelledby="recent-posts">
       <div class="flex items-baseline justify-between gap-6">
-        <h2 id="recent-posts" class="text-sm">최근 글</h2>
-        <a href="/blog" class="text-sm hover:opacity-45">모두 보기</a>
+        <h2 id="recent-posts" class="text-sm">recent posts</h2>
+        <a href="/blog" class="text-sm hover:opacity-45">view all</a>
       </div>
       {
         posts.length === 0 ? (
-          <p class="mt-10 text-sm">아직 글이 없습니다.</p>
+          <p class="mt-10 text-sm">no posts yet.</p>
         ) : (
           <ul class="mt-10 flex flex-col gap-12">
             {posts.map((post) => (
@@ -42,12 +42,11 @@ const works = getGalleryImages().slice(0, 4);
 
     <section class="mt-28 md:mt-36" aria-labelledby="featured-works">
       <div class="flex items-baseline justify-between gap-6">
-        <h2 id="featured-works" class="text-sm">작품</h2>
-        <a href="/gallery" class="text-sm hover:opacity-45">갤러리</a>
+        <a href="/gallery" class="text-sm hover:opacity-45">gallery</a>
       </div>
       {
         works.length === 0 ? (
-          <p class="mt-10 text-sm">아직 작품이 없습니다.</p>
+          <p class="mt-10 text-sm">no works yet.</p>
         ) : (
           <ul class="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 md:gap-x-12">
             {works.map((work) => (
